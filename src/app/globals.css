@@ -1,26 +1,240 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 
+/* CSS Custom Properties for Dynamic Theming */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Default theme colors (blue/light) - will be overridden by JS */
+  --theme-primary: #3b82f6;
+  --theme-primary-hover: #2563eb;
+  --theme-secondary: #64748b;
+  --theme-accent: #0ea5e9;
+  --theme-background: #ffffff;
+  --theme-foreground: #0f172a;
+  --theme-muted: #f1f5f9;
+  --theme-muted-foreground: #64748b;
+  --theme-border: #e2e8f0;
+  --theme-card: #ffffff;
+  --theme-card-foreground: #0f172a;
+  --theme-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --theme-gradient-from: #3b82f6;
+  --theme-gradient-to: #1d4ed8;
+
+  /* Font families */
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    sans-serif;
+  --font-fira-code: "Fira Code", "SF Mono", "Monaco", "Inconsolata", monospace;
+
+  /* Legacy variables */
+  --background: var(--theme-background);
+  --foreground: var(--theme-foreground);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--theme-background);
+  --color-foreground: var(--theme-foreground);
+  --color-theme-primary: var(--theme-primary);
+  --color-theme-primary-hover: var(--theme-primary-hover);
+  --color-theme-secondary: var(--theme-secondary);
+  --color-theme-accent: var(--theme-accent);
+  --color-theme-muted: var(--theme-muted);
+  --color-theme-muted-foreground: var(--theme-muted-foreground);
+  --color-theme-border: var(--theme-border);
+  --color-theme-card: var(--theme-card);
+  --color-theme-card-foreground: var(--theme-card-foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-fira-code);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Smooth scrolling and base styles */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--theme-background);
+  color: var(--theme-foreground);
+  font-family: var(--font-inter);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar with theme colors */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--theme-muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--theme-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--theme-muted-foreground);
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Theme-aware utility classes */
+.theme-bg {
+  background-color: var(--theme-background);
+  color: var(--theme-foreground);
+}
+
+.theme-card {
+  background-color: var(--theme-card);
+  color: var(--theme-card-foreground);
+  border-color: var(--theme-border);
+}
+
+.theme-primary {
+  background-color: var(--theme-primary);
+  color: white;
+}
+
+.theme-primary:hover {
+  background-color: var(--theme-primary-hover);
+}
+
+.theme-text-primary {
+  color: var(--theme-primary);
+}
+
+.theme-border {
+  border-color: var(--theme-border);
+}
+
+/* Dynamic gradient backgrounds using theme colors */
+.gradient-bg {
+  background: var(--theme-gradient);
+}
+
+/* Glass morphism effect with theme colors */
+.glass {
+  background-color: var(--theme-muted);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--theme-border);
+  background-opacity: 0.8;
+}
+
+/* Theme-aware gradient text */
+.gradient-text {
+  background: var(--theme-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button variants */
+.btn-primary {
+  background-color: var(--theme-primary);
+  color: white;
+  border: 1px solid var(--theme-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover {
+  background-color: var(--theme-primary-hover);
+  border-color: var(--theme-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--theme-primary);
+  border: 1px solid var(--theme-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--theme-primary);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Enhanced shadow effects with theme colors */
+.shadow-theme {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--theme-border);
+}
+
+.shadow-theme-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px var(--theme-border);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--theme-primary);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: var(--theme-primary);
+  color: white;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 2px;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 2px solid var(--theme-muted);
+  border-top: 2px solid var(--theme-primary);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
